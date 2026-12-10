@@ -1,0 +1,57 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["bom1"],
+  "functions": {
+    "api/chat.js": {
+      "memory": 512,
+      "maxDuration": 60
+    },
+    "api/event.js": {
+      "memory": 256,
+      "maxDuration": 10
+    },
+    "api/reading.js": {
+      "memory": 256,
+      "maxDuration": 10
+    },
+    "api/dispatch-readings.js": {
+      "memory": 512,
+      "maxDuration": 60
+    },
+    "api/whatsapp-incoming.js": {
+      "memory": 512,
+      "maxDuration": 30
+    },
+    "api/razorpay-webhook.js": {
+      "memory": 512,
+      "maxDuration": 60
+    },
+    "api/pay.js": {
+      "memory": 256,
+      "maxDuration": 15
+    },
+    "api/team-leads-sync.js": {
+      "memory": 256,
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/pay/:token", "destination": "/api/pay?token=:token" }
+  ],
+  "crons": [
+    {
+      "path": "/api/dispatch-readings",
+      "schedule": "30 3 * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    }
+  ]
+}

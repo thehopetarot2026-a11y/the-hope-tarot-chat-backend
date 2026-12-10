@@ -1,0 +1,23 @@
+{
+  "name": "the-hope-tarot-chatbot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claude-powered lead-capture chatbot backend for The Hope Tarot (Shopify storefront).",
+  "type": "module",
+  "engines": {
+    "node": ">=24.x"
+  },
+  "scripts": {
+    "dev": "node node_modules/vercel/dist/index.js dev",
+    "deploy": "node node_modules/vercel/dist/index.js --prod",
+    "sync-db": "node --env-file=.env scripts/sync-db.mjs",
+    "test": "node --experimental-test-module-mocks --test \"tests/*.test.js\""
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "@vercel/functions": "^3.7.6"
+  },
+  "devDependencies": {
+    "vercel": "^56.3.2"
+  }
+}

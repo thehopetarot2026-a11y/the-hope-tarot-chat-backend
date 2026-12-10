@@ -1,0 +1,15 @@
+.vercel
+.env
+.env.development.local
+.env.production.local
+.env.local
+node_modules
+shopify-theme/.shopify
+test-pipeline.mjs
+
+# private customer data exports and scratch scripts (never commit)
+db-exports/
+_tmp*.mjs
+
+# Vercel env import file (real secrets)
+.env.vercel-import
