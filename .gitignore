@@ -13,3 +13,4 @@ _tmp*.mjs
 
 # Vercel env import file (real secrets)
 .env.vercel-import
+-e "node_modules/\n.env" 
